@@ -52,6 +52,7 @@ Criterios de aceptación:
 - El administrador de organizacion, puede crear usuarios, pero con un limite definido por el administrador global (segun el plan pagado)
 - El usuario solo puede ejecutar las operaciones autorizadas para su rol.
 - El usuario de solo lectura no puede crear, modificar ni eliminar información.
+- El administrador global es el unico que puede crear administradores de organizacion
 - Los permisos deben validarse tanto en la interfaz como en el backend.
 
 ## Epica E-2 
@@ -98,7 +99,8 @@ Criterios de aceptación:
 - El sistema debe permitir cambiar el estado de un producto a inactivo.
 - Los productos inactivos no deben aparecer en los registros operativos habituales.
 - Su información y movimientos históricos deben conservarse.
-- El sistema debe impedir desactivar productos cuando existan condiciones que comprometan la integridad de operaciones pendientes (actualizaciones, tranferencias pendientes, proceso, etc).
+- El sistema debe impedir desactivar productos cuando teengan existencias, es decir, solo se desactiva con existencias totales en 0 
+
 ### HU-09. Administración de categorías
 - Requisito relacionado: RF-09.  [Requisitos](./Requisitos/RFyRNF.md)
 
@@ -510,8 +512,8 @@ RNF-05. Control de existencias negativas
 El sistema deberá impedir que las existencias de un producto sean negativas
 
 Criterio de aceptación:
-- Por defecto, el sistema no permitirá registrar salidas superiores a las existencias disponibles.
-- no hay stock negativo 
+- El sistema no permitirá registrar salidas superiores a las existencias disponibles.
+- no se permitee stock negativo 
 - La validación deberá realizarse en el backend.
 - Las operaciones concurrentes no deberán permitir superar las existencias disponibles por una condición de carrera.
 

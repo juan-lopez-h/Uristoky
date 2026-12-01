@@ -17,7 +17,7 @@ El sistema deberá permitir que los usuarios finalicen su sesión de manera segu
 
 **RF-03. Gestión de usuarios**
 
-El sistema deberá permitir que los administradores registren, consulten, modifiquen y desactiven usuarios pertenecientes a su organización.
+El sistema deberá permitir que los administradores de organizacion registren, consulten, modifiquen y desactiven usuarios pertenecientes a su organización con un limite estipulado en su cateegoria/plan.
 
 **RF-04. Gestión de roles y permisos**
 
@@ -25,12 +25,11 @@ El sistema deberá permitir asignar roles a los usuarios para controlar las func
 
 Los roles iniciales contemplados son:
 
-- **Administrador:** tendrá acceso a las funcionalidades administrativas y de gestión del inventario.
+- **Administrador de organizacion:** tendrá acceso a las funcionalidades administrativas y de gestión del inventario.
 - **administrador global:** tiene acceso a cambiar el precio de las suscripciones, modficiar la cantidad de usuarios por organizacion y otras funciones de administrador de la aplicacion, No pertenece a ninguna organización ni accede a su inventario
 - **Usuario:** podrá realizar las operaciones de inventario que le sean autorizadas.
 - **Solo lectura:** podrá consultar información sin realizar modificaciones.
 
-#### Recien agregado: 
 **RF-38. Activación de cuenta y aceptación de la política de datos**
 
 El sistema deberá permitir que los usuarios nuevos activen su cuenta, definan su contraseña y acepten la política de tratamiento de datos personales antes de ingresar por primera vez.
@@ -225,9 +224,9 @@ Las siguientes funcionalidades no hacen parte del alcance funcional de la primer
 - Las funcionalidades deberán respetar los roles y permisos asignados a cada usuario.
 - La gestión de inventario deberá contemplar la posibilidad de administrar múltiples almacenes y ubicaciones.
 - La arquitectura deberá permitir incorporar nuevos módulos en futuras versiones sin afectar el funcionamiento de los módulos existentes.
-R
+
 ## 4. Requisitos no funcionales:
--
+
 - Disponibilidad del 90% mensual 
 - Reportes e importaciones masivas: <35 s para hasta mas o menos 10.000 productos
 - Los movimientos de stock deben ser transaccionales

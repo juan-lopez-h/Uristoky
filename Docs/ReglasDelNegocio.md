@@ -23,7 +23,7 @@ RN-08: Toda organización activa tiene al menos un administrador de organizació
 
 RN-09: Los usuarios no se eliminan, solo se desactivan. Un usuario desactivado no puede iniciar sesión y sus sesiones activas se invalidan.
 
-RN-10: Se añade que nadie conoce la contraseña de otro. Al crear un usuario se le envía un enlace de activación o una contraseña temporal de primer uso.
+RN-10: Las contraseñas se guardan solo con hash seguro (bcrypt o argon2) y nunca aparecen en registros ni respuestas. El error de login es genérico y no revela si falló el correo o la contraseña. Nadie conoce la contraseña de otro: al crear un usuario se le envía un enlace de activación o una contraseña temporal de primer uso.
 
 ## 3. Productos y categorías
 
@@ -39,9 +39,9 @@ RN-15: Una categoría desactivada no se puede asignar a productos nuevos, pero l
 
 ## 4. Almacenes y ubicaciones
 
-RN-16: Una ubicación pertenece a un único almacén. El nombre es único por organización (almacenes) y por almacén (ubicaciones).Todo almacén nace con una ubicación “General” que no se puede eliminar. Las demás ubicaciones son opcionales.
+RN-16: Una ubicación pertenece a un único almacén. El nombre es único por organización (almacenes) y por almacén (ubicaciones). Todo almacén nace con una ubicación "General" que no se puede eliminar. Las demás ubicaciones son opcionales.
 
-RN-17: Desactivar un almacén exige saldo 0 en todas sus ubicaciones y desactiva también sus ubicaciones. pero conserva su historial.
+RN-17: Un almacén o ubicación solo se puede desactivar si su saldo es 0 (en el caso de un almacén, en todas sus ubicaciones). Desactivar un almacén desactiva también sus ubicaciones. Uno inactivo no recibe movimientos, pero conserva su historial.
 
 ## 5. Movimientos de inventario (el corazón)
 
@@ -73,13 +73,9 @@ RN-29: Las unidades “enteras” (como unidades) no aceptan decimales. Las dem�
 
 ## 7. Alertas
 
-RN-30: El mínimo es global por producto y debe ser 0 o mayor. Sin mínimo configurado, no hay alerta.
+RN-30: El mínimo es global por producto, debe ser 0 o mayor y se compara contra las existencias totales (suma de ubicaciones). Sin mínimo configurado, no hay alerta.
 
 RN-31: Hay alerta cuando las existencias totales son iguales o inferiores al mínimo. Existe una sola alerta activa por producto, y se cierra sola cuando se supera el mínimo.
-
-### Aclaracion
-2
-RN-30 y RN-31: El mínimo y la alerta se calculan sobre las existencias totales del producto (suma de ubicaciones).
 
 ## 8. Valoración
 
@@ -114,6 +110,7 @@ RN-42: Se registran en auditoría las acciones del administrador global y se req
 RN-43: Cada organización tiene estado, límite de usuarios, precio y fecha de fin de prueba.
 
 RN-44: Una organización suspendida deja a sus usuarios en solo lectura; una organización cerrada no permite acceso.
+pero antes del cierre de la organizacion se le concede un plazo pactado para exportar los datos
 
 RN-45: El cambio de estado de una organización es manual; el sistema solo muestra alertas.
 
@@ -132,3 +129,17 @@ RN-50: El alcance de quién puede desactivar a quién depende del rol (El admini
 RN-51: El administrador de organización solo puede crear usuarios con rol de usuario o solo lectura, no otros administradores de organización.
 
 RN-52: El usuario debe aceptar la política de tratamiento de datos en su primer ingreso a la plataforma.
+
+## 13. Existencias por ubicación y costo
+
+RN-53: Existencias y valor se llevan por producto y ubicación. El total de la organización es la suma de sus ubicaciones, sin duplicar valores.
+
+RN-54: Una entrada sin ubicación explícita va a "General" del almacén elegido. Las salidas y transferencias siempre exigen ubicación de origen.
+
+RN-55: El costo unitario es opcional en las entradas. Una entrada sin costo no altera el costo promedio.
+
+RN-56: El costo se puede completar o corregir con un ajuste de costo: un registro nuevo, solo para administradores de organización, con justificación, que fija el costo promedio desde ese momento sin editar movimientos anteriores.
+
+RN-57: Los productos con existencias pero sin costo se muestran como "sin costo", y el valor total se marca como incompleto mientras exista alguno.
+
+RN-58: El límite de usuarios de una organización no puede fijarse por debajo de sus usuarios activos actuales.
