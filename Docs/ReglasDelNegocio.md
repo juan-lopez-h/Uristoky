@@ -127,7 +127,7 @@ RN-48: Cada organización tiene un límite de usuarios activos que no se puede s
 
 RN-49: El correo electrónico de un usuario es único en toda la plataforma.
 
-RN-50: El alcance de quién puede desactivar a quién depende del rol (el administrador global puede desactivar a cualquiera; el administrador de organización solo a usuarios de su organización).
+RN-50: El alcance de quién puede desactivar a quién depende del rol (El administrador global puede desactivar a cualquier usuario. El administrador de organización solo a los usuarios que él creó. Nadie puede desactivarse a sí mismo).
 
 RN-51: El administrador de organización solo puede crear usuarios con rol de usuario o solo lectura, no otros administradores de organización.
 

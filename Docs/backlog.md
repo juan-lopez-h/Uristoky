@@ -320,7 +320,7 @@ Criterios de aceptación:
 - El sistema debe aceptar los formatos definidos.
 - Debe validar la estructura del archivo.
 - Debe identificar registros duplicados o inconsistentes.
-- Debe informar los registros que fueron importados correctamente y los que presentaron errores.
+- Si el archivo tiene errores, no se importa nada y se informa cada error con su fila.
 - Debe evitar que un archivo incorrecto genere información inconsistente.
 ### HU-28. Exportación de información
 
