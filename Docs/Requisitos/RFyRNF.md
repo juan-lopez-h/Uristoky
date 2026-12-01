@@ -17,7 +17,7 @@ El sistema deberá permitir que los usuarios finalicen su sesión de manera segu
 
 **RF-03. Gestión de usuarios**
 
-El sistema deberá permitir que los administradores de organizacion registren, consulten, modifiquen y desactiven usuarios pertenecientes a su organización con un limite estipulado en su cateegoria/plan.
+El sistema deberá permitir que los administradores de organizacion registren, consulten, modifiquen y desactiven usuarios pertenecientes a su organización dentro del límite de usuarios definido para su organización.
 
 **RF-04. Gestión de roles y permisos**
 
@@ -26,7 +26,7 @@ El sistema deberá permitir asignar roles a los usuarios para controlar las func
 Los roles iniciales contemplados son:
 
 - **Administrador de organizacion:** tendrá acceso a las funcionalidades administrativas y de gestión del inventario.
-- **administrador global:** tiene acceso a cambiar el precio de las suscripciones, modficiar la cantidad de usuarios por organizacion y otras funciones de administrador de la aplicacion, No pertenece a ninguna organización ni accede a su inventario
+- **administrador global:** tiene acceso a cambiar el precio a pagar por parte de las organizaciones, modficiar la cantidad de usuarios por organizacion y otras funciones de administrador de la aplicacion, No pertenece a ninguna organización ni accede a su inventario
 - **Usuario:** podrá realizar las operaciones de inventario que le sean autorizadas.
 - **Solo lectura:** podrá consultar información sin realizar modificaciones.
 
@@ -126,7 +126,6 @@ El sistema deberá permitir calcular el valor económico de las existencias disp
 
 El sistema deberá permitir consultar el valor económico del inventario, tanto de manera general como según los criterios de clasificación disponibles.
 
-#### nuevos cambios costo de productos
 **RF-40. Ajuste de costo de productos**
 
 El sistema deberá permitir a los administradores de organización registrar o corregir el costo promedio de un producto mediante un registro nuevo y justificado, sin modificar los movimientos anteriores.
@@ -192,9 +191,9 @@ El sistema deberá permitir al administrador global crear, consultar y modificar
 
 El sistema deberá permitir al administrador global suspender, reactivar y cerrar organizaciones de forma manual. Una organización suspendida mantiene a sus usuarios en modo solo lectura, con consulta y exportación, y una organización cerrada no permite el acceso.
 
-**RF-35. Límite de usuarios, plan y precio**
+**RF-35. Límite de usuarios y precio**
 
-El sistema deberá permitir al administrador global definir, por organización, el límite de usuarios activos, el plan y el precio, conservando el historial de cambios.
+El sistema deberá permitir al administrador global definir, por organización, el límite de usuarios activos y el precio, conservando el historial de cambios.
 
 **RF-36. Administración de usuarios de cualquier organización**
 
@@ -228,9 +227,10 @@ El sistema deberá permitir a los administradores de organización consultar los
 
 El sistema deberá permitir al administrador global activar y desactivar módulos opcionales para cada organización, validando las dependencias entre módulos y conservando el historial de cambios.
 
-**RF-42. Consulta de módulos contratados**
 
-El sistema deberá permitir a los administradores de organización consultar los módulos contratados por su organización y restringir el acceso a los módulos no contratados.
+**RF-43. Reversión de movimientos**
+
+El sistema deberá permitir a los administradores de organización revertir un movimiento de inventario mediante un movimiento nuevo y justificado, sin modificar ni eliminar el movimiento original.
 
 
 ## 3. Consideraciones

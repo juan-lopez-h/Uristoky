@@ -59,7 +59,7 @@ RN-23: El saldo de cada producto en cada ubicación coincide con la suma de sus 
 
 RN-24: En una transferencia, origen y destino deben ser ubicaciones distintas. Pueden ser del mismo almacén o de almacenes diferentes.
 
-RN-25: Los ajustes solo los hace un administrador, con justificación obligatoria y cantidad distinta de 0.
+RN-25: Los ajustes solo los hace un administrador de organizacion, con justificación obligatoria y cantidad distinta de 0.
 
 RN-26: Un movimiento solo se puede revertir una vez. La reversión referencia al original y no se permite si dejaría existencias negativas.
 

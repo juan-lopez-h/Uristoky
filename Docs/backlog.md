@@ -99,7 +99,7 @@ Criterios de aceptación:
 - El sistema debe permitir cambiar el estado de un producto a inactivo.
 - Los productos inactivos no deben aparecer en los registros operativos habituales.
 - Su información y movimientos históricos deben conservarse.
-- El sistema debe impedir desactivar productos cuando teengan existencias, es decir, solo se desactiva con existencias totales en 0 
+- El sistema debe impedir desactivar productos cuando tengan existencias, es decir, solo se desactiva con existencias totales en 0 
 
 ### HU-09. Administración de categorías
 - Requisito relacionado: RF-09.  [Requisitos](./Requisitos/RFyRNF.md)
@@ -126,6 +126,7 @@ Criterios de aceptación:
 - Debe permitir consultar y modificar sus datos.
 - Debe permitir desactivar almacenes.
 - Cada almacén debe pertenecer a una organización.
+- Cada almacén nace con la ubicación "General", que no se puede eliminar (RN-16). Desactivar un almacén exige saldo 0 (RN-17).
 - El sistema debe conservar la información de los movimientos asociados al almacén.
 ### HU-11. Administración de ubicaciones
 
@@ -160,8 +161,10 @@ Criterios de aceptación:
 - El sistema debe permitir seleccionar el producto y la cantidad que ingresa.
 - Debe permitir identificar el almacén y la ubicación de destino.
 - Debe registrar la fecha, el usuario responsable y el tipo de movimiento.
+- El costo unitario es opcional (RN-55)
+- Sin ubicación explícita, el producto va a "General" (RN-54)
 - La operación debe actualizar las existencias.
-- El movimiento debe quedar registrado en el historial.
+- El movimiento debe quedar registrado en el historial.2
 - La operación debe ser transaccional: si falla alguna parte del proceso, no debe quedar una actualización parcial.
 
 ### HU-14. Registro de salidas
@@ -170,7 +173,7 @@ Criterios de aceptación:
 Como usuario autorizado, quiero registrar salidas de mercancía para disminuir las existencias disponibles de los productos.
 
 Criterios de aceptación:
-- El sistema debe permitir seleccionar el producto, la cantidad y el almacén de origen.
+- El sistema debe permitir seleccionar el producto, la cantidad y la ubicacion de origen.
 - Debe registrar la fecha y el usuario responsable.
 - Debe actualizar las existencias correspondientes.
 - Debe generar un registro histórico del movimiento.
@@ -180,12 +183,14 @@ Criterios de aceptación:
 ### HU-15. Ajustes de inventario
 
 - Requisito relacionado: RF-15.    [Requisitos](./Requisitos/RFyRNF.md)
-Como administrador, quiero realizar ajustes de inventario para corregir diferencias entre las existencias registradas y las cantidades físicas.
+Como administrador de organizacion, quiero realizar ajustes de inventario para corregir diferencias entre las existencias registradas y las cantidades físicas.
 
 Criterios de aceptación:
 - El sistema debe permitir registrar ajustes positivos y negativos.
+- debo ser un administrador de organizacion o usuario con permiso de hacer cambios en el inventario
 - Debe solicitar una justificación del ajuste.
 - Debe registrar el usuario responsable y la fecha.
+- las cantidades dentro del inventario tienen que ser diferentes de 0 (RN-25)
 - El ajuste debe generar un movimiento histórico.
 - El sistema debe actualizar las existencias de manera transaccional.
 ### HU-16. Transferencias entre almacenes
@@ -200,6 +205,7 @@ Criterios de aceptación:
 - Debe disminuir las existencias del origen e incrementar las del destino.
 - Debe conservar el registro de la transferencia.
 - La operación debe ser transaccional.
+- Origen y destino son ubicaciones distintas (RN-24).
 ### HU-17. Consulta del historial de movimientos
 
 - Requisito relacionado: RF-17.    [Requisitos](./Requisitos/RFyRNF.md)
@@ -211,6 +217,7 @@ Criterios de aceptación:
 - Debe permitir consultar el historial de un producto específico.
 - Los movimientos históricos no deben poder modificarse ni eliminarse mediante las operaciones habituales.
 - El historial debe permitir reconstruir las existencias de inventario.
+- se debe mostrar la ubicación en cada movimiento.
 
 ## EPICA E-05. Unidades de medida y conversiones
 Objetivo: permitir la gestión de productos que se almacenan o manejan mediante diferentes unidades de medida y presentaciones.
@@ -268,6 +275,9 @@ Criterios de aceptación:
 - Debe considerar las cantidades disponibles y los costos correspondientes.
 - El cálculo debe actualizarse cuando se registren movimientos que afecten las existencias o su valoración.
 - Debe conservar la trazabilidad necesaria para explicar los valores calculados.
+- Debe tener valor por ubicación y total
+- No se pueden tener valores duplicados 
+- No se pueden registrar productos con valor incompleto 
 ### HU-23. Consulta del valor del inventario
 
 - Requisito relacionado: RF-23.   [Requisitos](./Requisitos/RFyRNF.md)
@@ -334,6 +344,7 @@ Criterios de aceptación:
 - Debe permitir exportar los datos autorizados de la organización.
 - Debe respetar los filtros aplicados cuando se solicite exportar una consulta específica.
 - Los archivos deben conservar una estructura comprensible y organizada.
+- Esta permitido para todos los roles, incluso organizaciones suspendidas (dentro del plazo pactado)
 ### HU-29. Validación de archivos
 - Requisito relacionado: RF-29.   [Requisitos](./Requisitos/RFyRNF.md)
 Como administrador, quiero conocer los errores de un archivo antes de completar su importación para evitar incorporar información incorrecta.
@@ -409,8 +420,9 @@ Criterios de aceptación:
 - Una organización cerrada no permite acceso.
 - Debe mostrar alertas de pruebas vencidas y organizaciones suspendidas.
 - Cada cambio queda registrado en la auditoría.
+- Antes del cierre se concede el plazo pactado para exportar (RN-44).
 
-### HU-35. Límite de usuarios, limite usuarios y precio
+### HU-35. Límite de usuarios y precio
 - Requisito relacionado: RF-35.  [Requisitos](./Requisitos/RFyRNF.md)
 - Reglas relacionadas: RN-43, RN-46, RN-48, RN-58.
 
@@ -435,6 +447,8 @@ Criterios de aceptación:
 - No puede crear usuarios si la organización alcanzó su límite.
 - Puede desactivar y reactivar a cualquier usuario.
 - Puede cambiar el rol de cualquier usuario.
+- No puede activarse ni desactivarse a si mismo (al ser el administrador maestro siempre estara activo)
+- La organizacion no se puede quedar sin administrador global, y tampoco sin administrador de organizacion
 
 ### HU-37. Consulta de auditoría
 - Requisito relacionado: RF-37.  [Requisitos](./Requisitos/RFyRNF.md)
@@ -471,11 +485,40 @@ Criterios de aceptación:
 - El enlace es de un solo uso y vence.
 - Al cambiar la contraseña, las sesiones anteriores se invalidan.
 
+### HU-40. Ajuste de costo de productos
+- Requisito relacionado: RF-40.  [Requisitos](./Requisitos/RFyRNF.md)
+- Reglas relacionadas: RN-32, RN-33, RN-55, RN-56, RN-57.
+
+Como administrador de organización, quiero registrar o corregir el costo promedio de un producto para completar la valoración cuando los costos no se ingresaron al registrar las entradas.
+
+Criterios de aceptación:
+- Solo el administrador de organización puede registrar un ajuste de costo.
+- Requiere justificación obligatoria.
+- Se registra como un nuevo registro con usuario y fecha, y fija el costo promedio del producto desde ese momento.
+- No modifica los movimientos anteriores, que conservan su costo.
+- Los productos con existencias y sin costo se muestran como "sin costo".
+- El valor total del inventario se marca como incompleto mientras existan productos sin costo.
+- El ajuste queda registrado en la auditoría.
+
+### HU-41. Reversión de movimientos
+- Requisito relacionado: RF-43.  [Requisitos](./Requisitos/RFyRNF.md)
+- Reglas relacionadas: RN-18, RN-19, RN-20, RN-26.
+
+Como administrador de organización, quiero revertir un movimiento registrado por error para corregirlo sin borrar el historial.
+
+Criterios de aceptación:
+- Solo el administrador de organización puede revertir movimientos.
+- Requiere justificación obligatoria.
+- Genera un movimiento nuevo que referencia al original, que no se modifica.
+- Un movimiento solo se puede revertir una vez.
+- No se permite si dejaría existencias negativas.
+- Al revertir una transferencia, sus dos movimientos se revierten juntos en una sola transacción.
+
 4. Requisitos no funcionales
 Los siguientes requisitos establecen condiciones de calidad, seguridad, rendimiento y confiabilidad que deberá cumplir Uristoky.
 
 RNF-01. Disponibilidad del sistema
-El sistema deberá mantener una disponibilidad mensual mínima del 90 %, excluyendo los periodos de mantenimiento programado que se definan contractualmente.
+El sistema deberá mantener una disponibilidad mensual mínima del 90 %, excluyendo los periodos de mantenimiento programado que se definan contractualmente. (Este valor aplica a la fase MVP sobre infraestructura de capa gratuita y se revisará al migrar a infraestructura de pago)
 
 Criterio de aceptación:
 - Se deberá contar con mecanismos para medir la disponibilidad mensual.
@@ -508,16 +551,8 @@ Criterio de aceptación:
 - Las correcciones deberán realizarse mediante nuevos movimientos de ajuste o reversión.
 - Cada movimiento deberá identificar su fecha y usuario responsable.
 
-RNF-05. Control de existencias negativas
-El sistema deberá impedir que las existencias de un producto sean negativas
 
-Criterio de aceptación:
-- El sistema no permitirá registrar salidas superiores a las existencias disponibles.
-- no se permitee stock negativo 
-- La validación deberá realizarse en el backend.
-- Las operaciones concurrentes no deberán permitir superar las existencias disponibles por una condición de carrera.
-
-RNF-06. Protección de datos personales
+RNF-05. Protección de datos personales
 El sistema deberá contemplar las disposiciones aplicables de la Ley 1581 de 2012 de Colombia y sus normas reglamentarias en materia de protección de datos personales.
 
 Criterio de aceptación:
@@ -527,7 +562,7 @@ Criterio de aceptación:
 - Se deberán establecer mecanismos para atender consultas y solicitudes de los titulares de los datos.
 - Se deberán presentar los términos y condiciones correspondientes al uso de la plataforma.
 
-RNF-07. Propiedad y portabilidad de la información 
+RNF-06. Propiedad y portabilidad de la información 
 La información empresarial registrada en Uristoky deberá permanecer bajo la titularidad y control del cliente, de acuerdo con las condiciones contractuales aplicables.
 
 Criterio de aceptación:
@@ -536,7 +571,7 @@ Criterio de aceptación:
 - La información exportada deberá conservar una estructura comprensible.
 - Las condiciones de acceso, conservación y eliminación de los datos deberán estar definidas contractualmente.
 
-RNF-08. Seguridad
+RNF-07. Seguridad
 
 El sistema deberá proteger las credenciales, las sesiones y el acceso a la plataforma.
 
