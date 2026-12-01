@@ -217,6 +217,22 @@ Las siguientes funcionalidades no hacen parte del alcance funcional de la primer
 - Integración con sistemas de facturación electrónica.
 - Ampliación de las funcionalidades de análisis y seguimiento empresarial.
 
+### Requisitos funcionales definidos para el futuro
+**RF-41. Gestión de módulos por organización**
+
+El sistema deberá permitir al administrador global activar y desactivar módulos opcionales para cada organización, validando las dependencias entre módulos y conservando el historial de cambios.
+
+**RF-42. Consulta de módulos contratados**
+
+El sistema deberá permitir a los administradores de organización consultar los módulos contratados por su organización y restringir el acceso a los módulos no contratados.**RF-41. Gestión de módulos por organización**
+
+El sistema deberá permitir al administrador global activar y desactivar módulos opcionales para cada organización, validando las dependencias entre módulos y conservando el historial de cambios.
+
+**RF-42. Consulta de módulos contratados**
+
+El sistema deberá permitir a los administradores de organización consultar los módulos contratados por su organización y restringir el acceso a los módulos no contratados.
+
+
 ## 3. Consideraciones
 
 - Los requisitos descritos corresponden a una primera definición funcional y podrán ajustarse durante las etapas de análisis y diseño.

@@ -49,7 +49,7 @@ Como administrador, quiero asignar roles a los usuarios para determinar qué ope
 Criterios de aceptación:
 - El sistema debe contemplar los roles administrador global, administrador de organización, usuario y solo lectura.
 - El administrador global puede asignar y modificar roles.
-- El administrador de organizacion, puede crear usuarios, pero con un limite definido por el administrador global (segun el plan pagado)
+- El administrador de organización puede crear usuarios, dentro del límite definido por el administrador global para su organización.
 - El usuario solo puede ejecutar las operaciones autorizadas para su rol.
 - El usuario de solo lectura no puede crear, modificar ni eliminar información.
 - El administrador global es el unico que puede crear administradores de organizacion
@@ -410,9 +410,9 @@ Criterios de aceptación:
 - Debe mostrar alertas de pruebas vencidas y organizaciones suspendidas.
 - Cada cambio queda registrado en la auditoría.
 
-### HU-35. Límite de usuarios, plan y precio
+### HU-35. Límite de usuarios, limite usuarios y precio
 - Requisito relacionado: RF-35.  [Requisitos](./Requisitos/RFyRNF.md)
-- Reglas relacionadas: RN-43, RN-46, RN-48.
+- Reglas relacionadas: RN-43, RN-46, RN-48, RN-58.
 
 Como administrador global, quiero definir el límite de usuarios y el precio de cada organización para ajustar el servicio a lo contratado.
 

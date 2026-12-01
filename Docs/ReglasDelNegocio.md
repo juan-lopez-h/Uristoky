@@ -107,14 +107,13 @@ RN-41: El administrador global no ve datos de inventario.
 
 RN-42: Se registran en auditoría las acciones del administrador global y se requiere 2FA antes de producción.
 
-RN-43: Cada organización tiene estado, límite de usuarios, precio y fecha de fin de prueba.
+RN-43: Cada organización tiene estado, límite de usuarios, precio mensual, fecha de fin de prueba y módulos contratados.
 
-RN-44: Una organización suspendida deja a sus usuarios en solo lectura; una organización cerrada no permite acceso.
-pero antes del cierre de la organizacion se le concede un plazo pactado para exportar los datos
+RN-44: Una organización suspendida deja a sus usuarios en solo lectura, con consulta y exportación, y esto prevalece sobre sus módulos contratados. Una organización cerrada no permite acceso. Antes del cierre se concede el plazo pactado para exportar los datos (RN-39).
 
 RN-45: El cambio de estado de una organización es manual; el sistema solo muestra alertas.
 
-RN-46: El precio y el plan se definen por organización, sin efecto retroactivo, y se conserva historial de cambios.
+RN-46: El precio se define por organización, sin efecto retroactivo, y se conserva el historial de cambios.
 
 ## 12. Gestión de usuarios y acceso
 
@@ -143,3 +142,22 @@ RN-56: El costo se puede completar o corregir con un ajuste de costo: un registr
 RN-57: Los productos con existencias pero sin costo se muestran como "sin costo", y el valor total se marca como incompleto mientras exista alguno.
 
 RN-58: El límite de usuarios de una organización no puede fijarse por debajo de sus usuarios activos actuales.
+
+## 14. Módulos (aplica cuando existan módulos de pago)
+RN-59: Existe un catálogo de módulos definido por la plataforma. Los clientes no crean ni modifican módulos.
+
+RN-60: El módulo base está siempre activo en toda organización activa y no se puede desactivar. Incluye autenticación y usuarios, productos y categorías, almacenes y ubicaciones, movimientos e historial, búsqueda y filtros, y la importación y exportación de información.
+
+RN-61: Solo el administrador global activa o desactiva módulos. El administrador de organización solo consulta cuáles tiene contratados.
+
+RN-62: Un módulo solo se activa si sus dependencias están activas, y no se desactiva si otro módulo activo depende de él.
+
+RN-63: Un módulo inactivo se bloquea en el backend (error "módulo no contratado") y se oculta en la interfaz.
+
+RN-64: Desactivar un módulo nunca elimina datos. Se conservan, se pueden consultar y exportar, pero no crear ni modificar. Al reactivarlo, todo vuelve a estar disponible.
+
+RN-65: Desactivar un módulo no afecta el módulo base.
+
+RN-66: Cada activación o desactivación se registra con módulo, organización, fecha, usuario y precio vigente, y queda en la auditoría.
+
+RN-67: El precio de una organización es el precio base más el de los módulos de pago que tenga activos. Los módulos incluidos en el MVP no tienen cargo adicional. Una activación aplica de inmediato. Una desactivación aplica al final del periodo pagado y debe acordarse con 30 días de anticipación.
