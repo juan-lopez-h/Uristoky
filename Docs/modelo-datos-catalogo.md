@@ -1,0 +1,9 @@
+```mermaid
+erDiagram
+    Product 
+    Category
+    UnitOfMeasure
+    UnitConversion
+    Warehouse
+    Location
+```
