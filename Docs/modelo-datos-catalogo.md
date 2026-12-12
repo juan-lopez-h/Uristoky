@@ -8,9 +8,10 @@ erDiagram
      
     Category ||--o{ Product: clasifica
     UnitOfMeasure ||--o{ Product: mide 
-    UnitOfMesaure ||--o{ UnitConversion: unidad origen 
-    Warehouse
-    Location
+    UnitOfMeasure ||--o{ UnitConversion: "unidad origen" 
+    UnitOfMeasure ||--o{ UnitConversion: "unidad destino "
+    Warehouse ||--o{ Location: contiene  
+    
     Product {
         uuid id PK
         uuid organization_id FK
