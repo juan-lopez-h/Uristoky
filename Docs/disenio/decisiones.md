@@ -1,4 +1,4 @@
-# Desiciones tomadas para poder definir un mvp inicial
+# Decisiones tomadas para poder definir un mvp inicial
 
 ## Valoración del inventario:
 promedio ponderado (lo más simple y habitual) o PEPS. Recomiendo promedio ponderado para el MVP.
