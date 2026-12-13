@@ -1,14 +1,12 @@
-package com.uristok.unicial1;
+package com.uristok;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class Unicial1Application {
+public class UristokyApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(Unicial1Application.class, args);
-		
+		SpringApplication.run(UristokyApplication.class, args);
 	}
-
 }
