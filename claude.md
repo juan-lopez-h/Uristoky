@@ -16,12 +16,12 @@ SaaS multi-organización de control de inventario (multi-almacén, multi-ubicaci
 
 ## Documentación (fuente de verdad)
 Lee estos archivos antes de implementar cualquier historia:
-- `docs/backlog.md`: épicas e historias de usuario (HU) con criterios de aceptación
-- `docs/Requisitos/RFyRNF.md`: requisitos funcionales y no funcionales
-- `docs/ReglasDelNegocio.md`: reglas RN-01 a RN-67
-- `docs/modelo-datos.md`: ERD y restricciones
-- `docs/glosario.md`: términos y nombres en inglés para el código
-- `docs/decisiones.md`: decisiones de diseño
+- `Docs/backlog.md`: épicas e historias de usuario (HU) con criterios de aceptación [backlog](Docs/backlog.md)
+- `Docs/Requisitos/RFyRNF.md`: requisitos funcionales y no funcionales [requisitos](Docs/Requisitos/RFyRNF.md)
+- `Docs/ReglasDelNegocio.md`: reglas RN-01 a RN-67 [reglas_negocio](Docs/ReglasDelNegocio.md)
+- `Docs/disenio/modelo-datos.md`: ERD y restricciones [modeloDatos](Docs/disenio/modeloDatos.md)
+- `Docs/disenio/glosario.md`: términos y nombres en inglés para el código [glosario](Docs/disenio/glosarioDatos.md)
+- `Docs/disenio/decisiones.md`: decisiones de diseño [decisiones](Docs/disenio/decisiones.md)
 
 Si algo contradice a esos documentos, avisa y no improvises. No cambies una regla de negocio por tu cuenta.
 
