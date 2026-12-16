@@ -223,11 +223,7 @@ El sistema deberá permitir al administrador global activar y desactivar módulo
 
 **RF-42. Consulta de módulos contratados**
 
-El sistema deberá permitir a los administradores de organización consultar los módulos contratados por su organización y restringir el acceso a los módulos no contratados.**RF-41. Gestión de módulos por organización**
-
-El sistema deberá permitir al administrador global activar y desactivar módulos opcionales para cada organización, validando las dependencias entre módulos y conservando el historial de cambios.
-
-
+El sistema deberá permitir a los administradores de organización consultar los módulos contratados por su organización y restringir el acceso a los módulos no contratados. 
 **RF-43. Reversión de movimientos**
 
 El sistema deberá permitir a los administradores de organización revertir un movimiento de inventario mediante un movimiento nuevo y justificado, sin modificar ni eliminar el movimiento original.
