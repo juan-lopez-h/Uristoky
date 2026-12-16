@@ -13,7 +13,7 @@ erDiagram
      ORGANIZATION {
         uuid id PK
         string name
-        string status "ACTIVE,SUSPEND,CLOSED"
+        string status "ACTIVE,SUSPENDED,CLOSED"
         int max_users
         decimal monthly_price
         date trial_ends_at
