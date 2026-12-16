@@ -27,7 +27,7 @@ erDiagram
         String Password_hash
         String role "GLOBAL_ADMIN, ORG_ADMIN, USER, READ_ONLY"
         Boolean active 
-        timestamp created_ad 
+        timestamp created_at
     }
     OrganizationModule{
         uuid Organization_id PK,FK
@@ -39,6 +39,7 @@ erDiagram
     OrganizationHistory{
         uuid id PK
         uuid changed_by
+        uuid organization_id FK
         String field  "max_users, Monthly_price, status"
         String old_value
         String new_value
@@ -51,7 +52,7 @@ erDiagram
         String type "ACTIVATION, PASSWORD_RESET"
         String token_hash "nunca en claro"
         timestamp expire_at
-        timestamp used_at2 
+        timestamp used_at
     }
     PolicyAcceptance{
         uuid id PK
