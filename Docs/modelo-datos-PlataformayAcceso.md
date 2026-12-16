@@ -2,7 +2,7 @@
 erDiagram
     AppUser ||--o{ AppUser: crea
     ORGANIZATION ||--o{ AppUser: tiene 
-    AppUser ||--||  VerificationToken: recibe
+    AppUser ||--o  VerificationToken: recibe
     ORGANIZATION ||--o{ OrganizationModule: contrata
     ORGANIZATION ||--o{ AuditLog: "se audita en"
     AppUser ||--o{ AuditLog: realiza
