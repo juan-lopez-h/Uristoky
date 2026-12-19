@@ -239,7 +239,7 @@ El sistema deberá permitir a los administradores de organización revertir un m
 
 ## 4. Requisitos no funcionales:
 
-- Disponibilidad del 90% mensual 
+- Disponibilidad del 98% mensual 
 - Reportes e importaciones masivas: <35 s para hasta mas o menos 10.000 productos
 - Los movimientos de stock deben ser transaccionales
 - Stock calculado a partir de movimientos (kardex), con historial inmutable
